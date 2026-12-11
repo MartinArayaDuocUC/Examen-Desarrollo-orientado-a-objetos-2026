@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.controller.FormularioPedidoController"
+            style="-fx-background-color: #F4F6F8; -fx-font-family: 'Segoe UI', 'Arial', sans-serif; -fx-font-size: 13px;"
+            prefWidth="460" prefHeight="660">
+
+    <top>
+        <VBox spacing="4"
+              style="-fx-background-color: #EBF5FB; -fx-border-color: #C8D1D8; -fx-border-width: 0 0 1 0;">
+            <padding>
+                <Insets top="14" right="16" bottom="10" left="16"/>
+            </padding>
+            <Label fx:id="lblTituloFormulario" text="Registrar pedido"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0C4A6E;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="16" bottom="12" left="16"/>
+            </padding>
+
+            <Label text="Cliente" style="-fx-font-size: 13.5px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <ComboBox fx:id="cmbClienteExistente" promptText="Elegir cliente existente" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: #FFFFFF; -fx-border-color: #C5CDD3; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+                <Button fx:id="btnNuevoCliente" text="Nuevo cliente" onAction="#onNuevoCliente"
+                        style="-fx-background-color: #ECEFF1; -fx-border-color: #C5CDD3; -fx-border-radius: 4; -fx-background-radius: 4; -fx-text-fill: #1E293B; -fx-padding: 6 12 6 12; -fx-cursor: hand;"/>
+            </HBox>
+
+            <GridPane hgap="10" vgap="7">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="120" minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="RUT cliente" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-text-fill: #1E293B;"/>
+                <TextField fx:id="txtRut" promptText="12345678-5" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                           style="-fx-background-color: #FFFFFF; -fx-border-color: #C5CDD3; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Label text="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-text-fill: #1E293B;"/>
+                <TextField fx:id="txtNombre" promptText="Nombre y apellido" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                           style="-fx-background-color: #FFFFFF; -fx-border-color: #C5CDD3; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Label text="Telefono" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-text-fill: #1E293B;"/>
+                <TextField fx:id="txtTelefono" promptText="9 digitos" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                           style="-fx-background-color: #FFFFFF; -fx-border-color: #C5CDD3; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+            </GridPane>
+
+            <Separator/>
+
+            <Label text="Datos del pedido" style="-fx-font-size: 13.5px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+            <GridPane hgap="10" vgap="7">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="120" minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Tipo servicio" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-text-fill: #1E293B;"/>
+                <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                          style="-fx-background-color: #FFFFFF; -fx-border-color: #C5CDD3; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Label text="Codigo" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-text-fill: #1E293B;"/>
+                <TextField fx:id="txtCodigo" promptText="PED-0000" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                           style="-fx-background-color: #FFFFFF; -fx-border-color: #C5CDD3; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Label text="Fecha ingreso" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-text-fill: #1E293B;"/>
+                <DatePicker fx:id="dpFechaIngreso" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                            style="-fx-background-color: #FFFFFF; -fx-border-color: #C5CDD3; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                <Label text="Prendas" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-text-fill: #1E293B;"/>
+                <TextField fx:id="txtPrendas" promptText="1 a 30" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                           style="-fx-background-color: #FFFFFF; -fx-border-color: #C5CDD3; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+            </GridPane>
+
+            <VBox fx:id="boxLavadoNormal" spacing="6"
+                  style="-fx-background-color: #FFFFFF; -fx-border-color: #D8E1E8; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8;">
+                <Label text="Lavado normal" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0C4A6E;"/>
+                <GridPane hgap="10" vgap="7">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="112" minWidth="112"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Peso (kg)" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-text-fill: #334155;"/>
+                    <TextField fx:id="txtPesoKg" promptText="1,0 a 25,0" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                               style="-fx-background-color: #F8FAFC; -fx-border-color: #C5CDD3; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+
+                    <Label text="Tipo secado" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-text-fill: #334155;"/>
+                    <ComboBox fx:id="cmbTipoSecado" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                              style="-fx-background-color: #F8FAFC; -fx-border-color: #C5CDD3; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+                </GridPane>
+            </VBox>
+
+            <VBox fx:id="boxLavadoSeco" spacing="6"
+                  style="-fx-background-color: #FFFFFF; -fx-border-color: #D8E1E8; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8;">
+                <Label text="Lavado en seco" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0C4A6E;"/>
+                <GridPane hgap="10" vgap="7">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="112" minWidth="112"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Categoria" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-text-fill: #334155;"/>
+                    <ComboBox fx:id="cmbCategoriaPrenda" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                              style="-fx-background-color: #F8FAFC; -fx-border-color: #C5CDD3; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+                </GridPane>
+                <CheckBox fx:id="chkAntimanchas" text="Tratamiento antimanchas (+$3.000)" style="-fx-text-fill: #334155;"/>
+            </VBox>
+
+            <Label fx:id="lblErrorForm" wrapText="true"
+                   style="-fx-text-fill: #991B1B; -fx-font-size: 12.5px; -fx-font-weight: bold;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Cancelar" onAction="#onCancelar"
+                        style="-fx-background-color: #ECEFF1; -fx-border-color: #C5CDD3; -fx-border-radius: 4; -fx-background-radius: 4; -fx-text-fill: #1E293B; -fx-padding: 6 12 6 12; -fx-cursor: hand;"/>
+                <Button fx:id="btnGuardar" text="Guardar" onAction="#onGuardar"
+                        style="-fx-background-color: #A7D3EC; -fx-border-color: #6FAED9; -fx-border-radius: 4; -fx-background-radius: 4; -fx-text-fill: #0F2942; -fx-font-weight: bold; -fx-padding: 6 14 6 14; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>
