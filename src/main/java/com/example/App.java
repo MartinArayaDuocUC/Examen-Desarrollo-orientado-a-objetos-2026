@@ -22,10 +22,7 @@ public class App extends Application {
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/com/example/view/lavanderia/lavanderia.fxml")
         );
-        Scene scene = new Scene(loader.load(), 1040, 720);
-        scene.getStylesheets().add(
-                getClass().getResource("/com/example/view/lavanderia/styles.css").toExternalForm()
-        );
+        Scene scene = new Scene(loader.load(), 1040, 740);
 
         LavanderiaController controller = loader.getController();
         controller.setRepository(repository);
